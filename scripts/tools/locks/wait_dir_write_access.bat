@@ -29,7 +29,7 @@ rem   * Does not support directories in nested directories including
 rem     subdirectories in `<dir-path>` directory.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 if "%~1" == "" exit /b 0
 

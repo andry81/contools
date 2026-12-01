@@ -8,7 +8,7 @@ rem   OS: Windows XP+
 rem drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

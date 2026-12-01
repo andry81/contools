@@ -19,7 +19,7 @@ rem      call convert_excludes_to_robocopy.bat "/@excludes_file_list.lst|:@file|
 rem Drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~n0=%~n0"
 

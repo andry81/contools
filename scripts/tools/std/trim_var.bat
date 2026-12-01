@@ -12,6 +12,11 @@ rem   `setlocal DISABLEDELAYEDEXPANSION`, otherwise the `!` character will be
 rem   expanded.
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 rem drop the output variable value
 if not "%~2" == "" if not "%~1" == "%~2" set "%~2="
 

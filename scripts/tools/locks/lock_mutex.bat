@@ -1,6 +1,6 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 :WAIT_LOOP
 call "%%~dp0try_lock_mutex.bat" %%* && exit /b 0

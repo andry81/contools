@@ -1,9 +1,10 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Script runs under UAC promotion using builtin shortcut file.
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "TEMP_FILE_SUFFIX=%RANDOM%-%RANDOM%"
 

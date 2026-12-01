@@ -1,4 +1,4 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Script calls xml_to_xpath_list.bat for files in arguments.
@@ -8,8 +8,9 @@ rem  See xml_to_xpath_list.bat for details.
 
 rem Examples:
 rem 1. call xml_to_xpath_list_for_files.bat -lnodes 1251 *.xml *.xml.tmpl
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

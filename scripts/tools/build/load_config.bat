@@ -126,6 +126,11 @@ rem   Uses %-variables expansion.
 rem   The only `%<variable>%` placeholders can be expanded in a variable value.
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 setlocal DISABLEDELAYEDEXPANSION
 
 set "__?~dp0=%~dp0"

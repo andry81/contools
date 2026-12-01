@@ -45,7 +45,7 @@ rem   Use `GetLink` property (`-use_getlink` flag) instead to workaround that.
 rem drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

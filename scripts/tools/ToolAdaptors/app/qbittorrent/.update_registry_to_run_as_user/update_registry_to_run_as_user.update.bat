@@ -1,6 +1,6 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem prepare variables
 set "QBITTORRENT_EXECUTABLE=%QBITTORRENT_EXECUTABLE:/=\%"

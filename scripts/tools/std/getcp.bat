@@ -16,10 +16,7 @@ rem     "`set /p` skips the input after `callf` call with the elevation" :
 rem     https://github.com/andry81/contools/discussions/37
 :DOC_END
 
-setlocal
-
-rem drop last error level
-call;
+setlocal DISABLEDELAYEDEXPANSION
 
 set "__?VAR_NAME=%~1"
 

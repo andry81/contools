@@ -11,16 +11,19 @@ rem   2. path where to read a file with variable names (each per line)
 rem   3. path where to read a file with variable values (each per line, must be the same quantity of lines with the variable names file)
 :DOC_END
 
-rem disable alternative variables expansion to avoid `!` character consumption
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"
 
+set "FILE_LOCK_DIR=%~d1"
 set "FILE_VAR_NAMES_PATH=%~2"
 set "FILE_VAR_VALUES_PATH=%~3"
-
-set "FILE_LOCK_DIR=%~d1"
 
 rem the lock file directory must already exist
 if not exist "%FILE_LOCK_DIR%" (
@@ -38,8 +41,7 @@ if not exist "%FILE_VAR_VALUES_PATH%" (
   exit /b 3
 ) >&2
 
-rem The endlocal works only in the same call context
-endlocal
+endlocal & rem works only in the same call context
 
 rem exclusive acquire of the lock file
 :REPEAT_LOCK_LOOP
@@ -59,16 +61,11 @@ goto REPEAT_LOCK_LOOP
 exit /b %LAST_ERROR%
 
 :MAIN
-rem drop last error
-call;
-
 if %~30 NEQ 0 goto SET_WITH_PRINT
 
 rem trick with simultaneous iteration over 2 lists in the same time
 (
-  for /f "usebackq eol=# tokens=* delims=" %%i in ("%~1") do (
-    set /p "%%i="
-  )
+  for /f "usebackq eol=# tokens=* delims=" %%i in ("%~1") do set /p "%%i="
 ) < "%~2"
 
 exit /b 0

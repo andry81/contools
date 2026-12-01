@@ -22,7 +22,7 @@ rem      the xcopy utility has the common flags for both the files and the direc
 rem   2. Exclude parameters should not contain not printable or control characters.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "XCOPY_EXCLUDE_FILES_LIST=%~1"
 set "XCOPY_EXCLUDE_DIRS_LIST=%~2"

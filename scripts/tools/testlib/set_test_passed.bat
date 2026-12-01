@@ -4,6 +4,11 @@ rem USAGE:
 rem   set_test_passed.bat
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 setlocal DISABLEDELAYEDEXPANSION
 
 if %TESTLIB__INIT%0 EQU 0 (

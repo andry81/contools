@@ -6,7 +6,7 @@ rem USAGE:
 rem   busy_wait.bat <timeout-msec>
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem The `+` is affected by `65000` (UTF-7) code page because is the Unicode shift character (See RFC 2152).
 set /A "TIME_WAIT_MSEC=%~1--0"

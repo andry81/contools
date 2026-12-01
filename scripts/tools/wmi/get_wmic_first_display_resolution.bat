@@ -3,7 +3,7 @@
 rem drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "CurrentHorizontalResolution="
 set "CurrentVerticalResolution="

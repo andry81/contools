@@ -36,7 +36,7 @@ rem   Output configuration file path.
 rem   Must exist if `-optional_compare` is not defined.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"

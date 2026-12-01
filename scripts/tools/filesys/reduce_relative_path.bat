@@ -20,7 +20,7 @@ rem    rem RETURN_VALUE=bbb
 rem Drop return value
 set "RETURN_VALUE=%~1"
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

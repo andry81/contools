@@ -22,7 +22,7 @@ rem
 rem   Creates `<to-path>` directory if does not exist.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

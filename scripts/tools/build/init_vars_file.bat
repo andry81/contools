@@ -1,6 +1,6 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "INIT_VARS_FILE_NAME=%~1"
 

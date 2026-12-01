@@ -54,10 +54,12 @@ rem      >echo ERRORLEVEL=%ERRORLEVEL%
 rem      ERRORLEVEL=7
 :DOC_END
 
-setlocal DISABLEDELAYEDEXPANSION
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
 
-rem drop last error level
-call;
+setlocal DISABLEDELAYEDEXPANSION
 
 if defined SCRIPT_TEMP_CURRENT_DIR (
   set "CMDLINE_TEMP_FILE=%SCRIPT_TEMP_CURRENT_DIR%\%~n0.%RANDOM%-%RANDOM%.txt"

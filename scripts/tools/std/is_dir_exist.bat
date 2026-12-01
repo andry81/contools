@@ -20,7 +20,7 @@ rem Based on:
 rem   https://stackoverflow.com/questions/138981/how-to-test-if-a-file-is-a-directory-in-a-batch-script/3728742#3728742
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

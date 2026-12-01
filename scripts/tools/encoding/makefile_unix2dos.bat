@@ -6,7 +6,7 @@ rem   "*.*sh.;configure.*.;makefile.*." from the Unix text format to the Dos
 rem   text format using the unix2dos utility.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "__SEARCH_FILTER=*.*sh.;configure.*.;makefile.*."
 

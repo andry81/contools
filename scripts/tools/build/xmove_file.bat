@@ -20,7 +20,7 @@ rem          remove the prefix and then a path can be prefixed internally by
 rem          the script.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

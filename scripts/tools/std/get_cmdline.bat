@@ -35,11 +35,13 @@ rem      ERRORLEVEL=123
 rem reset the return value
 set "RETURN_VALUE="
 
-rem with save of previous error level
-setlocal & set LAST_ERROR=%ERRORLEVEL%
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
 
-rem drop last error level
-call;
+rem with save of previous error level
+setlocal DISABLEDELAYEDEXPANSION & set LAST_ERROR=%ERRORLEVEL%
 
 if defined SCRIPT_TEMP_CURRENT_DIR (
   set "CMDLINE_TEMP_FILE=%SCRIPT_TEMP_CURRENT_DIR%\%~n0.%RANDOM%-%RANDOM%.txt"

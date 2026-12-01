@@ -4,7 +4,7 @@ rem CAUTION:
 rem   All paths here must be Windows canonical with backward slashes!
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

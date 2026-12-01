@@ -1,4 +1,4 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Filters xpath through another xpath.
@@ -22,8 +22,9 @@ rem      and 4th lines will be filtered, otherwise - from 3d to 6th.
 rem      If filter is "/tag1/tag2[@val=VALUE]", then exactly 4th
 rem      line will be filtered no matter does flag set or not.
 rem  -ignore-props - ignore `[@...]' suffix while matching xpaths.
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

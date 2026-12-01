@@ -15,9 +15,7 @@ rem 1. call regenum.bat "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft"
 rem 2. call regenum.bat "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\"
 :DOC_END
 
-call;
-
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "__REG_PATH=%~1"
 

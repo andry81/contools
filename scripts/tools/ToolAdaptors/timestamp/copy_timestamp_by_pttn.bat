@@ -1,10 +1,11 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Copies file time stamps from one file to another by input path pattern.
 rem
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

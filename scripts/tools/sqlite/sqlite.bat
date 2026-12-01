@@ -1,13 +1,13 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
+
+call "%%~dp0__init__.bat" || exit /b
 
 rem get and set code page
 call "%%CONTOOLS_ROOT%%/std/chcp.bat" 866
 
-if 0%SVNCMD_TOOLS_DEBUG_VERBOSITY_LVL% GEQ 1 (echo;^>^>%0 %*) >&3
-
-"%CONTOOLS_SQLITE_ROOT%/sqlite3.exe" %*
+call "%%CONTOOLS_BUILD_TOOLS_ROOT%%/callsub.bat" "%%CONTOOLS_SQLITE_ROOT%%/sqlite3.exe" %%*
 set LAST_ERROR=%ERRORLEVEL%
 
 rem restore code page

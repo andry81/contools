@@ -16,6 +16,11 @@ rem   `setlocal DISABLEDELAYEDEXPANSION`, otherwise the `!` character will be
 rem   expanded.
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 if "%~1" == "" exit /b 255
 
 for /F "tokens=* delims="eol^= %%i in ("%~1") do ^

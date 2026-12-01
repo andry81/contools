@@ -2,7 +2,7 @@
 
 rem external process script to lock directory by `start /D` command
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "LOCK_PATH=%~1"
 set "PRE_LOCK_FILE=%~2"

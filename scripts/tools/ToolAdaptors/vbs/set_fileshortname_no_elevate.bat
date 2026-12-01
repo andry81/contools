@@ -4,7 +4,7 @@ rem CAUTION:
 rem   The `set_fileshortname.vbs` script must be a 32-bit process to create `jcb.tools` object.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

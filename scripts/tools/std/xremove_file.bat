@@ -33,7 +33,7 @@ rem   Single file path.
 
 if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~f0=%~f0"
 set "?~n0=%~n0"

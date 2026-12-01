@@ -3,7 +3,7 @@
 rem drop return variable
 set "GENERATOR_IS_MULTI_CONFIG="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

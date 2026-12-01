@@ -11,6 +11,11 @@ rem   We must use an uniform code page to avoid a code page change between
 rem   calls and so accidental recode on a file read/write.
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 setlocal DISABLEDELAYEDEXPANSION & set "TEST_PREV_ERROR=%ERRORLEVEL%"
 
 if %TESTLIB__INIT%0 EQU 0 (

@@ -1,3 +1,10 @@
+2026.12.01:
+* fixed: scripts/tools/sqlite/sqlite.bat: initialization
+* changed: *.bat: always use `setlocal DISABLEDELAYEDEXPANSION` instead of `setlocal` in the beginning of scripts
+* changed: *.bat: check the delayed expansion disable in key scripts
+* changed: *.bat: code cleanup
+* refactor: *.bat: documentation refactor
+
 2026.11.26:
 * changed: *.bat: code minor improvement
 * refactor: scripts/tools/ToolAdaptors/vbs/*call.vbs: minor refactor

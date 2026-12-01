@@ -1,4 +1,4 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Script converts input XML into XPATH list by applying bundled XSLT file.
@@ -6,8 +6,9 @@ rem   Script converts input XML into XPATH list by applying bundled XSLT file.
 rem Flags:
 rem  -noprops - do not print properties
 rem  -lnodes - print leaf ancestor XPATHs (leaf nodes) before a leaf
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

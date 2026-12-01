@@ -1,6 +1,6 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem Do not make a file or a directory
 if defined NO_GEN set /A NO_GEN+=0

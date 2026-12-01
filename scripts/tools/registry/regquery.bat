@@ -27,9 +27,7 @@ rem    echo REGQUERY_VALUE=%REGQUERY_VALUE%
 rem Drop REGQUERY_VALUE variable
 set "REGQUERY_VALUE="
 
-call;
-
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "__REG_PATH=%~1"
 set "__REG_VAR=%~2"

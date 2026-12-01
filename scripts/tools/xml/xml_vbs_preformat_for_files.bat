@@ -1,4 +1,4 @@
-@echo off
+@echo off & goto DOC_END
 
 rem Description:
 rem   Script calls vbs/xml_preformat.vbs for files in arguments.
@@ -11,8 +11,9 @@ rem  See vbs/xml_preformat.vbs for details.
 
 rem Examples:
 rem 1. call xml_vbs_preformat_for_files.bat *.xml *.xml.tmpl
+:DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

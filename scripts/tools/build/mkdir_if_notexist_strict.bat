@@ -29,7 +29,7 @@ rem <path>
 rem   Single directory path.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~n0=%~n0"
 

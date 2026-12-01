@@ -29,7 +29,7 @@ rem * mpeg4
 rem
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

@@ -25,7 +25,7 @@ rem   Directory path list.
 
 if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~n0=%~n0"
 

@@ -19,7 +19,7 @@ rem      call convert_excludes_to_7zip.bat "/@excludes_file_list.lst|:@file|:@fi
 rem Drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~n0=%~n0"
 

@@ -6,7 +6,7 @@ rem <TO_PATH_SUFFIX> = <TO_PATH> - <FROM_PATH>
 rem drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__.bat" || exit /b
 

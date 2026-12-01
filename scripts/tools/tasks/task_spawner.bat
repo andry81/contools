@@ -1,6 +1,6 @@
 @echo off
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 if not exist "%LOCK_FILE0%" exit /b -1
 

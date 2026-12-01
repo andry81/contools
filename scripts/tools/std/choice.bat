@@ -39,9 +39,6 @@ rem   Leave empty if you want to echo input on the next line.
 
 setlocal DISABLEDELAYEDEXPANSION
 
-rem drop last error level
-call;
-
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"
 

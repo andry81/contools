@@ -169,9 +169,6 @@ call :CREATE_TEMP_TREE_OF_EMPTY_FILES "%%ARCHIVE_LIST_FILE_PATH_ATTR0%%" "%%ARCH
 exit /b 0
 
 :CREATE_TEMP_TREE_OF_EMPTY_FILES
-rem drop last error level
-call;
-
 set TEMP_FILE_PATH_IS_DIR_PATH=0
 if "%~1" == "D" set TEMP_FILE_PATH_IS_DIR_PATH=1
 

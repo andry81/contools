@@ -88,11 +88,13 @@ rem      call setshift_var.bat 0 x CMDLINE -notrim
 rem      set x
 :DOC_END
 
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 rem with save of previous error level
 setlocal DISABLEDELAYEDEXPANSION & set LAST_ERROR=%ERRORLEVEL%
-
-rem drop last error level
-call;
 
 setlocal ENABLEDELAYEDEXPANSION & for /F "usebackq tokens=* delims="eol^= %%i in ('"!%~3!"') do endlocal & set "__STRING__=%%~i"
 

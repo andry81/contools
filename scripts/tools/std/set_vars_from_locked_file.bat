@@ -13,15 +13,18 @@ rem   1. path where to lock a lock file
 rem   2. path where to read a file with variable names and value in format of `NAME=VALUE`.
 :DOC_END
 
-rem disable alternative variables expansion to avoid `!` character consumption
+if "!!" == "" (
+  echo;%~nx0: error: delayed expansion extension must be disabled.
+  exit /b 255
+) >&2
+
 setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"
 
-set "FILE_VARS_PATH=%~2"
-
 set "FILE_LOCK_DIR=%~d1"
+set "FILE_VARS_PATH=%~2"
 
 rem the lock file directory must already exist
 if not exist "%FILE_LOCK_DIR%" (
@@ -34,8 +37,7 @@ if not exist "%FILE_VARS_PATH%" (
   exit /b 2
 ) >&2
 
-rem The endlocal works only in the same call context
-endlocal
+endlocal & rem works only in the same call context
 
 rem exclusive acquire of the lock file
 :REPEAT_LOCK_LOOP
@@ -55,9 +57,6 @@ goto REPEAT_LOCK_LOOP
 exit /b %LAST_ERROR%
 
 :MAIN
-rem drop last error
-call;
-
 if %~20 NEQ 0 goto SET_WITH_PRINT
 
 for /f "usebackq eol=# tokens=1,* delims==" %%i in ("%~1") do call :FILTER && set "%%i=%%j"
