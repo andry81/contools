@@ -11,7 +11,7 @@ rem    rem RETURN_VALUE=<size>,<md5>,<file>
 rem drop return value
 set "RETURN_VALUE="
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

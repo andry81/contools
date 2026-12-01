@@ -4,7 +4,7 @@ rem Description:
 rem   Script to exclusively write a file from a variable value.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

@@ -38,7 +38,7 @@ rem   3. call extract_files_from_archives.bat c:\path_with_archives\app_release_
 rem   4. call extract_files_from_archives.bat c:\path_with_archives\app_release_x86.7z * c:\path_for_unpack\app
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0../__init__/script_init.bat" %%0 %%* || exit /b
 if %IMPL_MODE%0 EQU 0 exit /b

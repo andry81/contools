@@ -11,7 +11,7 @@ rem   If `-bom` flag is used, then the output char set must be a unicode char
 rem   set.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

@@ -52,9 +52,9 @@ rem <copy-flags>:
 rem   Command line flags to pass into builtin `copy` command.
 :DOC_END
 
-echo;^>%~nx0 %*
+setlocal DISABLEDELAYEDEXPANSION
 
-setlocal
+echo;^>%~nx0 %*
 
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"

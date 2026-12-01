@@ -33,9 +33,9 @@ rem <del-flags>:
 rem   Command line flags to pass into built in `del` command.
 :DOC_END
 
-echo;^>%~nx0 %*
-
 setlocal DISABLEDELAYEDEXPANSION
+
+echo;^>%~nx0 %*
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

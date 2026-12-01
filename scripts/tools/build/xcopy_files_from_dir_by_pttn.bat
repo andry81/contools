@@ -35,7 +35,7 @@ rem <file-pttn-list>:
 rem   Optional file pattern list for the `dir` command, ex: `"*.txt" "*.md"`
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

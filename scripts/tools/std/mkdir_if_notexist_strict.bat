@@ -30,9 +30,9 @@ rem <path>...
 rem   Directory path list.
 :DOC_END
 
-if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
-
 setlocal DISABLEDELAYEDEXPANSION
+
+if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

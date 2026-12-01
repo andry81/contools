@@ -14,7 +14,7 @@ rem    call gen_diff_dir_hash_lst.bat . dir_hash_list.lst > dir_hash_list_diff.l
 rem    type dir_hash_list_diff.lst
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 rem script names call stack
 if defined ?~ ( set "?~=%?~%-^>%~nx0" ) else if defined ?~nx0 ( set "?~=%?~nx0%-^>%~nx0" ) else set "?~=%~nx0"

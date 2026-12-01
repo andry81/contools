@@ -11,7 +11,7 @@ rem   <input-file>, <bom-file> and <output-file> must be not long paths.
 rem
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

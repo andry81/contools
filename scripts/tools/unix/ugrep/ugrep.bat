@@ -4,7 +4,7 @@ rem Description:
 rem   ugrep wrapper script.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

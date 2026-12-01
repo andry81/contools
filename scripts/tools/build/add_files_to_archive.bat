@@ -14,7 +14,7 @@ rem Examples:
 rem 1. call add_files_to_archive.bat c:\path_to_archive\app release\x86 c:\path_of_archives\app_release_x86.7z -xr!"*.lib" -xr!"*.exp" -xr@"7zip_excludes_list.lst"
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"

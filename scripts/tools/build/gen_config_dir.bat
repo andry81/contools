@@ -60,7 +60,7 @@ rem NOTE:
 rem   All the rest parameters is in the `gen_config.bat` script.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~dp0=%~dp0"
 

@@ -23,9 +23,9 @@ rem <path>...
 rem   Directory path list.
 :DOC_END
 
-if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
-
 setlocal DISABLEDELAYEDEXPANSION
+
+if %CONTOOLS_VERBOSE%0 NEQ 0 echo;^>%~nx0 %*
 
 set "?~n0=%~n0"
 

@@ -26,7 +26,7 @@ rem   Uses multiple calls to `sed` to query the file and so slow downs the
 rem   execution.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

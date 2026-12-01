@@ -30,11 +30,11 @@ rem    echo CYGWIN_VER_STR=%CYGWIN_VER_STR%
 rem Drop output values before request
 set "CYGWIN_VER_STR="
 
+setlocal DISABLEDELAYEDEXPANSION
+
 if "%~1" == "" exit /b 65
 if "%~2" == "" exit /b 66
 if not exist "%~2\bin\cygcheck.exe" exit /b 67
-
-setlocal
 
 call "%%~dp0__init__\__init__.bat" || exit /b
 

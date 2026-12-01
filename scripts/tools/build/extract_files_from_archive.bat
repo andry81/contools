@@ -18,7 +18,7 @@ rem Examples:
 rem 1. call extract_files_from_archive.bat c:\path_for_unpack\app release\x86\app.exe c:\path_with_archives\app_release_x86.7z
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 call "%%~dp0../__init__/script_init.bat" %%0 %%* || exit /b
 if %IMPL_MODE%0 EQU 0 exit /b

@@ -31,7 +31,7 @@ rem     >
 rem     spawn_tasks.bat 5 3 2 ^<nul 2^>nul start /B /WAIT "" cmd.exe /c @start /WAIT "" cmd.exe /k @echo close me
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~dp0=%~dp0"
 

@@ -116,9 +116,9 @@ rem     `/X` has a different meaning in `robocopy.exe` and must be passed by
 rem       `ROBOCOPY_BARE_FLAGS=/X` explicitly.
 :DOC_END
 
-echo;^>%~nx0 %*
+setlocal DISABLEDELAYEDEXPANSION
 
-setlocal
+echo;^>%~nx0 %*
 
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"

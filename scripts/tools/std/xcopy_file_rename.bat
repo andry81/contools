@@ -62,7 +62,7 @@ rem <to-file>:
 rem   To file name.
 :DOC_END
 
-setlocal
+setlocal DISABLEDELAYEDEXPANSION
 
 set "?~dp0=%~dp0"
 set "?~n0=%~n0"
