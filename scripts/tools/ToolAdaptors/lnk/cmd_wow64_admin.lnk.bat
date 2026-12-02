@@ -58,10 +58,13 @@ echo;^
   exit /b 255
 )
 
-call "%%TEMP_DIR%%\cmd-wow64-admin-%%TEMP_FILE_SUFFIX%%.lnk" %%*
+call "%%TEMP_DIR%%\cmd-wow64-admin-%%TEMP_FILE_SUFFIX%%.lnk" %%* & call :RESETERR
 
 set LAST_ERROR=%ERRORLEVEL%
 
 del /F /Q /A:-D "%TEMP_DIR%\cmd-wow64-admin-%TEMP_FILE_SUFFIX%.lnk.bin" "%TEMP_DIR%\cmd-wow64-admin-%TEMP_FILE_SUFFIX%.lnk" >nul 2>nul
 
 exit /b %LAST_ERROR%
+
+:RESETERR
+exit /b

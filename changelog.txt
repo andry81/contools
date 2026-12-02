@@ -1,4 +1,7 @@
 2026.12.01:
+* fixed: scripts/tools/ToolAdaptors/lnk/cmd_*admin.lnk.bat: `Terminate batch job` skip on the console window close using UI
+
+2026.12.01:
 * changed: scripts/tools/sqlite/sqlite.bat: initialization
 * changed: *.bat: always use `setlocal DISABLEDELAYEDEXPANSION` instead of `setlocal` in the beginning of scripts
 * changed: *.bat: code minor refactor
