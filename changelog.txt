@@ -1,3 +1,6 @@
+2026.12.02:
+* changed: scripts/tools/ToolAdaptors/lnk: moved to `userbin` project
+
 2026.12.01:
 * fixed: scripts/tools/ToolAdaptors/lnk/cmd_*admin.lnk.bat: `Terminate batch job` skip on the console window close using UI
 
