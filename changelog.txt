@@ -1,4 +1,7 @@
 2026.12.04:
+* changed: scripts/tools/ToolAdaptors/vbs/*_shortcut.vbs: improved error diagnostic in case of `GetLink` method used on corrupted shortcut file
+
+2026.12.04:
 * changed: *.vbs: canonical formatting
 
 2026.12.02:

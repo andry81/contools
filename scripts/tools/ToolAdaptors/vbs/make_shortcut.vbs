@@ -816,9 +816,18 @@ Function GetShortcut(ShortcutFilePathToOpen)
     WScript.Quit 128
   End If
 
+  Dim GetLinkErr : GetLinkErr = 0
+
   If objFile.IsLink Then
+    On Error Resume Next
     Set GetShortcut = objFile.GetLink
+    GetLinkErr = Err
+    On Error Goto 0
   Else
+    GetLinkErr = -1
+  End If
+
+  If GetLinkErr <> 0 Then
     PrintOrEchoErrorLine _
       WScript.ScriptName & ": error: file is not a shortcut." & vbCrLf & _
       WScript.ScriptName & ": info: Path=`" & ShortcutFilePathToOpen & "`"
