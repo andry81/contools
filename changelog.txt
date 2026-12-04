@@ -1,3 +1,6 @@
+2026.12.04:
+* changed: *.vbs: canonical formatting
+
 2026.12.02:
 * changed: scripts/tools/ToolAdaptors/lnk: moved to `userbin` project
 

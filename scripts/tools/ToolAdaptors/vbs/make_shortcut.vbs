@@ -439,9 +439,9 @@ End Function
 Sub PrintOrEchoLine(str)
   On Error Resume Next
   WScript.stdout.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -450,9 +450,9 @@ End Sub
 Sub PrintOrEchoErrorLine(str)
   On Error Resume Next
   WScript.stderr.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0

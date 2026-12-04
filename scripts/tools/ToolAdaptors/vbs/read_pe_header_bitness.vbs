@@ -128,9 +128,9 @@ End Function
 Sub PrintOrEchoLine(str)
   On Error Resume Next
   WScript.stdout.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -139,9 +139,9 @@ End Sub
 Sub PrintOrEchoErrorLine(str)
   On Error Resume Next
   WScript.stderr.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -261,7 +261,7 @@ PositionHexStr = "3C"
 On Error Resume Next
 Position = CInt("&H" & PositionHexStr)
 BinaryStream.Position = Position
-If err = &h80070057& Then
+If Err = &h80070057& Then
   PrintOrEchoErrorLine _
     WScript.ScriptName & ": error: invalid PE header (2):" & vbCrLf & _
     WScript.ScriptName & ": info: Path=`" & FilePath & "`" & vbCrLf & _
@@ -297,7 +297,7 @@ PositionHexStr = NextPositionHexStr
 On Error Resume Next
 Position = CInt("&H" & PositionHexStr)
 BinaryStream.Position = Position
-If err = &h80070057& Then
+If Err = &h80070057& Then
   PrintOrEchoErrorLine _
     WScript.ScriptName & ": error: invalid PE header (4):" & vbCrLf & _
     WScript.ScriptName & ": info: Path=`" & FilePath & "`" & vbCrLf & _
