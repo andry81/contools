@@ -1,4 +1,7 @@
 2026.12.10:
+* refactor: scripts/tests/bench/bat/test__read: minor refactor
+
+2026.12.10:
 * fixed: *.bat: minor fixup around `goto :...`
 
 2026.12.07:
