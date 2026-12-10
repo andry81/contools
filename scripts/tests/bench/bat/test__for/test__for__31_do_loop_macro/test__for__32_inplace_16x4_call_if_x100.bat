@@ -17,7 +17,7 @@ call "%%CONTOOLS_ROOT%%/time/begin_time.bat"
 set INDEX=0
 %@DO_LOOP_16x4@% (
   set /A INDEX+=1
-  call "%%CONTOOLS_ROOT%%/std/if_.bat" %%INDEX%% GEQ 100 && goto :EXIT
+  call "%%CONTOOLS_ROOT%%/std/if_.bat" %%INDEX%% GEQ 100 && goto EXIT
 )
 
 :EXIT

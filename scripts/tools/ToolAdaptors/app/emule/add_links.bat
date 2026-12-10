@@ -33,7 +33,7 @@ for /F "usebackq eol=# tokens=* delims=" %%i in ("%LINK_LIST_FILE%") do (
   call :COUNT
 )
 
-goto :COUNT_END
+goto COUNT_END
 
 :COUNT
 if not defined LINE_STR exit /b 0

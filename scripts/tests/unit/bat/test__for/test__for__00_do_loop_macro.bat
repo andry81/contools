@@ -29,7 +29,7 @@ set INDEXREF=0
 rem immediate exit
 
 %@DO_LOOP_16x8@% ^
-goto :EXIT
+goto EXIT
 :EXIT
 call :TEST
 
@@ -39,7 +39,7 @@ setlocal
 set INDEXREF=10
 %@DO_LOOP_16x8@% (
   set /A INDEX+=1
-  call "%%CONTOOLS_ROOT%%/std/if_.bat" %%INDEX%% GEQ %%INDEXREF%% && goto :EXIT
+  call "%%CONTOOLS_ROOT%%/std/if_.bat" %%INDEX%% GEQ %%INDEXREF%% && goto EXIT
 )
 :EXIT
 call :TEST

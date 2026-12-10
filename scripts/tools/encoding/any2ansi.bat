@@ -1,4 +1,4 @@
-@echo off & goto :DOC_END
+@echo off & goto DOC_END
 
 rem USAGE:
 rem   any2ansi.bat [-chcp <code-page>] [-bom] <input-char-set> <output-char-set> <input-file>

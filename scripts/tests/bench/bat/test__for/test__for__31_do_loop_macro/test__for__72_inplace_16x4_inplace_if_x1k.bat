@@ -20,7 +20,7 @@ call "%%CONTOOLS_ROOT%%/time/begin_time.bat"
 set INDEX=0
 %@DO_LOOP_16x4@% (
   set /A INDEX+=1
-  if !INDEX! GEQ 1000 goto :EXIT
+  if !INDEX! GEQ 1000 goto EXIT
 )
 
 :EXIT
