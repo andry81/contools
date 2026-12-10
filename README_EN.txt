@@ -1,5 +1,5 @@
 * README_EN.txt
-* 2026.10.30
+* 2026.12.10
 * contools
 
 1. DESCRIPTION
@@ -50,10 +50,36 @@ Second mirror:
 
 <root>
  |
+ +- /`._install`
+ |  | #
+ |  | # Installation files directory.
+ |  |
+ |  +- `__init__.bat`
+ |  |   #
+ |  |   # A project directory installation initialization script dependent on
+ |  |   # `contools` project.
+ |  |
+ |  +- `script_init.bat`
+ |      #
+ |      # A project script installation initialization script dependent on
+ |      # `contools` project.
+ |
  +- /`.log`
  |    #
  |    # Log files directory, where does store all log files from all scripts
  |    # including all nested projects.
+ |
+ +- /`__init__`
+ |  | #
+ |  | # Initialization scripts for a directory.
+ |  |
+ |  +- `__init__.bat`
+ |  |   #
+ |  |   # A directory initialization script.
+ |  |
+ |  +- `script_init.bat`
+ |      #
+ |      # A script initialization script.
  |
  +- /`_externals`
  |    #
@@ -79,8 +105,16 @@ Second mirror:
  |    # Output directory for all files.
  |
  +- /`scripts`
+ |    #
+ |    # The root for all scripts and tools excluding external and internal.
+ |
+ +- /`tools`
+ |    #
+ |    # Internal (shared) script tools.
+ |
+ +- `*.bat`
       #
-      # The root for all scripts and tools excluding external or standalone.
+      # The `contools` project maintain scripts.
 
 -------------------------------------------------------------------------------
 5. PREREQUISITES
@@ -119,6 +153,18 @@ To run specific Windows Batch scripts (.bat) you should run the installation
 script:
 
 * _install.bat`
+
+You must use `__init__.bat` and `script_init.bat` scripts from `._install`
+sub directory if want to install a project dependent on `contools` project.
+
+NOTE:
+  The `__init__.bat` from your project must be called at first to properly
+  initialize `CONTOOLS_PROJECT_EXTERNALS_ROOT` variable.
+
+NOTE:
+  The `__init__.bat` script basically must not consume a command line arguments
+  because makes an initialization for a group of scripts of a directory it
+  represents. For this reason the `script_init.bat` exists.
 
 -------------------------------------------------------------------------------
 9. TESTS
