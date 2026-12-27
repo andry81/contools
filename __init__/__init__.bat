@@ -1,5 +1,10 @@
 @echo off
 
+if "%CMDEXTVERSION%" == "" (
+  echo;%0: error: `cmd.exe` extensions must be enabled.
+  "%SystemRoot%\System32\cmd.exe" /D /c exit 255 & goto : 2>nul & rem `exit /b 255` replacement for disabled extensions
+) >&2
+
 if "!!" == "" (
   echo;%~nx0: error: delayed expansion extension must be disabled.
   exit /b 255

@@ -39,7 +39,6 @@ rem   1. >call strlen.bat "" "Hello world!"
 rem      >echo ERRORLEVEL=%ERRORLEVEL%
 rem      ERRORLEVEL=12
 rem
-rem
 rem   2. set "__STRING__=Hello world!"
 rem      call strlen.bat /v
 rem      echo ERRORLEVEL=12
