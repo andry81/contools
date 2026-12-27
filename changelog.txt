@@ -1,3 +1,7 @@
+2026.12.27:
+* new: scripts/tools/std/is_extensions_enabled.bat: script to detect the `cmd.exe` extensions is enabled
+* changed: scripts/tools/std/is_delayedexpansion_enabled.bat: improved the detection in case if the extensions are disabled too (`exit /b` command exists only if extensions are enabled)
+
 2026.12.10:
 * changed: README_EN.txt: readme update
 
